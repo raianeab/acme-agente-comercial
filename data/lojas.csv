@@ -1,0 +1,7 @@
+id_loja,nome,cidade,uf,data_abertura
+L01,ACME Paulista,São Paulo,SP,2019-03-15
+L02,ACME Campinas,Campinas,SP,2020-08-01
+L03,ACME Barra,Rio de Janeiro,RJ,2021-05-10
+L04,ACME Savassi,Belo Horizonte,MG,2022-02-20
+L05,ACME Batel,Curitiba,PR,2023-11-04
+L06,ACME Moinhos,Porto Alegre,RS,2026-09-01

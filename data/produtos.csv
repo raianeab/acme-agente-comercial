@@ -1,0 +1,21 @@
+id_produto,nome,categoria,preco_tabela
+P01,Cadeira Eames Branca,Cadeiras,349.90
+P02,Cadeira Escritório Flex,Cadeiras,899.00
+P03,Banqueta Alta Pinus,Cadeiras,229.90
+P04,Mesa de Jantar Lume 6 lugares,Mesas,2490.00
+P05,Mesa de Centro Ripada,Mesas,599.00
+P06,Escrivaninha Compacta,Mesas,749.00
+P07,Sofá Retrátil Bruma,Sofás,4890.00
+P08,Sofá 2 Lugares Linho,Sofás,2690.00
+P09,Poltrona Concha,Sofás,1290.00
+P10,Luminária de Mesa Arco,Iluminação,189.90
+P11,Luminária de Piso Tripé,Iluminação,459.00
+P12,Pendente Cúpula Preta,Iluminação,279.00
+P13,Jogo de Panelas Inox 5 pç,Cozinha,699.00
+P14,Conjunto de Taças 6 pç,Cozinha,129.90
+P15,Faqueiro 24 pç,Cozinha,249.00
+P16,"Tapete Sala 2x2,5 Cru",Decoração,799.00
+P17,Almofada Linho 45cm,Decoração,69.90
+P18,Espelho Redondo 60cm,Decoração,389.00
+P19,Cesto Organizador Palha,Decoração,89.90
+P20,Prateleira Flutuante 80cm,Decoração,149.00
