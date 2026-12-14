@@ -1,0 +1,37 @@
+import { defineTool } from "eve/tools";
+import { repositorio } from "../../src/data/repositorio";
+import { consultarVendas } from "../../src/services/vendas";
+import { esquemaFiltros, esquemaPeriodo, z } from "../lib/esquemas";
+
+export default defineTool({
+  description:
+    "Soma faturamento (líquido e bruto), desconto, unidades e número de vendas da rede ACME num período, " +
+    "com filtros por loja, cidade, categoria e produto e agrupamento por até duas dimensões. " +
+    "Use para rankings (qual loja faturou mais), totais e contagem de unidades. " +
+    "Com separar_black_friday=true, cada linha vem dividida entre a semana de Black Friday e o resto do período.",
+  inputSchema: z.object({
+    periodo: esquemaPeriodo.optional().describe("Omitido = todo o período dos dados."),
+    filtros: esquemaFiltros.optional(),
+    agrupar_por: z
+      .array(z.enum(["loja", "cidade", "categoria", "produto", "mes"]))
+      .max(2)
+      .optional()
+      .describe("Dimensões do agrupamento. Vazio = só o total."),
+    ordenar_por: z
+      .enum(["faturamento_liquido", "faturamento_bruto", "unidades"])
+      .optional()
+      .describe("Padrão: faturamento_liquido, do maior para o menor."),
+    separar_black_friday: z.boolean().optional(),
+    limite: z.number().int().min(1).max(200).optional(),
+  }),
+  async execute(input) {
+    return consultarVendas(repositorio(), {
+      periodo: input.periodo,
+      filtros: input.filtros,
+      agruparPor: input.agrupar_por,
+      ordenarPor: input.ordenar_por,
+      separarBlackFriday: input.separar_black_friday,
+      limite: input.limite,
+    });
+  },
+});
