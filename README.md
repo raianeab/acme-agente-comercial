@@ -1,6 +1,6 @@
 # Agente de vendas ACME
 
-Agente de IA que responde, em português, perguntas de negócio sobre as vendas da rede fictícia ACME (6 lojas, julho a novembro de 2026). Feito com o [eve](https://eve.dev), o framework de agentes da Vercel, com o modelo Gemini 3.5 Flash Lite pelo AI Gateway e um chat web.
+Agente de IA que responde, em português, perguntas de negócio sobre as vendas da rede fictícia ACME (6 lojas, julho a novembro de 2026). Feito com o [eve](https://eve.dev), o framework de agentes da Vercel, com o modelo Gemini 3.5 Flash Lite (API direta do Google) e um chat web.
 
 ```
 Você:   Qual loja teve o maior faturamento em outubro?
@@ -62,7 +62,8 @@ Gabarito calculado à parte em `analise/gabarito.py` (pandas). Os testes em `tes
 - **CSVs embutidos no bundle** com `import ... from "data/vendas.csv?raw"`. Em produção não há leitura de disco, então não existe caminho de arquivo para dar errado na Vercel.
 - **Nomes resolvidos no código.** "curitiba", "cadeira flex" e "Batel" viram as entidades certas, sem acento e com nome parcial. Se o nome for ambíguo ou não existir, a tool devolve erro listando as opções e o modelo tenta de novo.
 - **Pergunta vaga: critério declarado.** As instruções mandam escolher um critério razoável, dizer qual foi e responder, em vez de devolver uma pergunta.
-- **Custo controlado.** `limits.sessionUsage` corta conversas acima de US$ 0,50, e o chat só fica público em produção com `ACME_CHAT_PUBLICO=1`.
+- **Gemini direto no Google.** O modelo usa a chave do Google AI Studio (`@ai-sdk/google`), que tem plano gratuito. Para usar o Vercel AI Gateway, basta trocar o modelo por `"google/gemini-3.5-flash-lite"` em `agent/agent.ts`.
+- **Custo controlado.** `limits.sessionUsage` corta conversas que passam de 400 mil tokens de entrada ou 40 mil de saída, e o chat só fica público em produção com `ACME_CHAT_PUBLICO=1`.
 
 ## Rodar localmente
 
@@ -76,10 +77,10 @@ npm install
 npm test
 ```
 
-Para conversar com o agente, crie um arquivo `.env` na raiz com a chave do AI Gateway (criada em https://vercel.com/dashboard/ai/api-keys):
+Para conversar com o agente, copie `.env.example` para `.env` e cole a chave do Google AI Studio (criada em https://aistudio.google.com/apikey):
 
 ```
-AI_GATEWAY_API_KEY=sua-chave
+GOOGLE_GENERATIVE_AI_API_KEY=sua-chave
 ```
 
 ```powershell
@@ -93,7 +94,7 @@ npm run dev
 1. Envie o código para o GitHub (`git push`).
 2. Na Vercel, **Add New → Project**, importe o repositório `acme-agente-comercial` e mantenha a pasta raiz. O `vercel.ts` já descreve o agente e o chat web.
 3. Em **Settings → Environment Variables**, adicione:
-   - `AI_GATEWAY_API_KEY`: a chave do AI Gateway. Opcional dentro da Vercel, porque o deploy também se autentica no Gateway pelo OIDC do projeto.
+   - `GOOGLE_GENERATIVE_AI_API_KEY`: a chave do Google AI Studio.
    - `ACME_CHAT_PUBLICO` = `1`, para o chat abrir sem login (os dados são fictícios).
 4. Faça o deploy. Alternativa pela linha de comando: `npx eve deploy`.
 
