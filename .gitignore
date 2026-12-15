@@ -9,3 +9,7 @@ node_modules
 dist
 .DS_Store
 *.tsbuildinfo
+
+# instruções para assistentes de código (ficam só na máquina)
+AGENTS.md
+CLAUDE.md
