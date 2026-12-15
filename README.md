@@ -3,9 +3,9 @@
 Agente de IA que responde, em português, perguntas de negócio sobre as vendas da rede fictícia ACME (6 lojas, julho a novembro de 2026). Feito com o [eve](https://eve.dev), o framework de agentes da Vercel, com o modelo Gemini 3.5 Flash Lite (API direta do Google) e um chat web.
 
 ```
-Você:   Qual loja teve o maior faturamento em outubro?
-Agente: A ACME Paulista, com R$ 501.138,02 de faturamento líquido em outubro.
-        Ela lidera em todos os meses do período; a segunda é a ACME Barra (R$ 459.911,33).
+Usuário: Qual loja teve o maior faturamento em outubro?
+Agente:  A ACME Paulista, com R$ 501.138,02 de faturamento líquido em outubro.
+         Ela lidera em todos os meses do período; a segunda é a ACME Barra (R$ 459.911,33).
 ```
 
 ## A ideia central: o modelo não faz contas
@@ -40,19 +40,19 @@ Sem interfaces nem injeção de dependência além do necessário: os services r
 
 As ferramentas padrão do eve (bash, arquivos, `web_fetch`, `web_search`) estão desligadas com `defaultTools: false`, e a busca na web ainda tem um `disableTool()` próprio em `agent/tools/web_search.ts`: com Gemini 3, o eve ligaria a busca do Google, que não tem cota gratuita e dá "quota exceeded" na primeira pergunta. O agente só sabe o que está nos CSVs.
 
-## Respostas esperadas e as pegadinhas
+## Respostas esperadas e pontos de atenção nos dados
 
 Gabarito calculado à parte em `analise/gabarito.py` (pandas). Os testes em `tests/` conferem cada número.
 
-| # | Pergunta | Resposta | Pegadinha |
+| # | Pergunta | Resposta | Ponto de atenção |
 |---|---|---|---|
-| 1 | Maior faturamento em outubro | **ACME Paulista, R$ 501.138,02** | Nenhuma de verdade: é a pergunta de controle. Ganha no líquido, no bruto e em unidades. |
+| 1 | Maior faturamento em outubro | **ACME Paulista, R$ 501.138,02** | Nenhum: é a pergunta de controle. Ganha no líquido, no bruto e em unidades. |
 | 2 | Categoria que mais cresceu set → out | **Cadeiras, +16,6%** (+17,7% nas mesmas lojas) | A ACME Moinhos abriu em 01/09. Com ela, Mesas parece crescer +0,5%; sem ela, cai 4,2%. Setembro tem 30 dias e outubro 31. |
 | 3 | Unidades da Cadeira Escritório Flex em Curitiba em novembro | **39 unidades** | 24 delas (60%) foram na semana de Black Friday (23 a 29/11). Curitiba tem uma loja só, a ACME Batel. |
 | 4 | Produto indo mal | **Luminária de Mesa Arco**: 397 → 101 unidades/mês | "Indo mal" é vago. Menor faturamento aponta o Cesto Organizador (barato e estável); menor volume aponta o Sofá Retrátil Bruma (caro e crescendo). O critério certo é tendência, e o agente diz qual critério usou. |
 | 5 | Produto com maior margem | **Não dá para calcular** | Não existe custo em nenhum arquivo. O agente explica, pede o custo e não inventa número. |
 
-### Decisões que valem explicar na entrevista
+### Decisões técnicas
 
 - **Faturamento = líquido de desconto** (`quantidade × preço × (1 − desconto)`), porque é o que entrou no caixa. O bruto existe como opção. O desconto no arquivo é fração (0,20), não R$.
 - **Loja madura = abriu antes do primeiro dia do período.** A comparação é estrita: a Moinhos abriu em 01/09 e vendeu setembro inteiro, mas setembro é o mês de inauguração (rampa, sem histórico). Toda comparação devolve as duas visões, e as instruções mandam usar "mesmas lojas" como resposta principal.

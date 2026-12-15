@@ -5,7 +5,7 @@ Calculado com pandas, fora do agente (`gabarito.py`; saída completa em `gabarit
 
 ## 1. Auditoria de qualidade
 
-Os dados estão **limpos**. As pegadinhas estão no negócio, não na sujeira.
+Os dados estão **limpos**. Os pontos de atenção estão nas regras de negócio, não na qualidade dos dados.
 
 | Verificação | Resultado |
 |---|---|
@@ -26,7 +26,7 @@ Os dados estão **limpos**. As pegadinhas estão no negócio, não na sujeira.
 - **Black Friday de 23 a 29/11** (segunda a domingo; a sexta foi 27/11). O desconto médio sobe de ~0,8% para ~22%, e as unidades por dia quase dobram (159 → 294). Em novembro, faturamento bruto (R$ 2,56 mi) e líquido (R$ 2,30 mi) divergem em ~10%. Fora dessa semana, o desconto quase não existe.
 - Meses têm tamanhos diferentes (set 30 dias, out 31), o que mexe ~3 p.p. no crescimento percentual.
 
-## 2. Hipóteses de pegadinha
+## 2. Pontos de atenção nos dados
 
 | Hipótese | Veredito |
 |---|---|
