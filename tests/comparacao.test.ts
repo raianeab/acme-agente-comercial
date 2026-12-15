@@ -36,6 +36,9 @@ describe("Q2: categoria que mais cresceu de setembro para outubro", () => {
     expect(r.mesmas_lojas.lojas_excluidas.map((l) => l.loja)).toEqual([
       "ACME Moinhos (Porto Alegre)",
     ]);
+    expect(r.avisos.join(" ")).toMatch(
+      /Cite na resposta: a ACME Moinhos \(Porto Alegre\) ficou fora da comparação de mesmas lojas/,
+    );
   });
 
   it("Mesas muda de sinal sem a loja nova (+0,5% → −4,2%)", () => {

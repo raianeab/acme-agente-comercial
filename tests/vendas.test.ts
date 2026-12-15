@@ -72,6 +72,17 @@ describe("Q3: Cadeira Escritório Flex em Curitiba em novembro", () => {
     expect(r.avisos.join(" ")).toMatch(/Black Friday/);
   });
 
+  it("separa a Black Friday sozinho e manda citar 24 de 39", () => {
+    const semPedir = consultarVendas(repo, {
+      periodo: { mes: "2026-11" },
+      filtros: { cidades: ["curitiba"], produtos: ["cadeira escritorio flex"] },
+    });
+    expect(semPedir.linhas[0].black_friday?.unidades).toBe(24);
+    expect(semPedir.avisos.join(" ")).toMatch(
+      /Cite na resposta: do total de 39 unidades, 24 .*Black Friday e 15/,
+    );
+  });
+
   it("filtrar pela loja (Batel) dá o mesmo número", () => {
     const porLoja = consultarVendas(repo, {
       periodo: { mes: "2026-11" },

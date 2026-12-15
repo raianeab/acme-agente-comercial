@@ -4,7 +4,7 @@
  * produto X na cidade Y em novembro".
  */
 import type { Repositorio } from "../data/repositorio";
-import { BLACK_FRIDAY, arredondar, dentroDoPeriodo } from "../domain/regras";
+import { BLACK_FRIDAY, arredondar, dentroDoPeriodo, periodosSeSobrepoem } from "../domain/regras";
 import {
   type Dimensao,
   type FiltrosEntrada,
@@ -28,7 +28,10 @@ export interface ConsultaVendas {
   /** Até duas dimensões. Vazio = um total só. */
   agruparPor?: Dimensao[];
   ordenarPor?: OrdenarPor;
-  /** Separa cada linha em "semana de Black Friday" e "resto do período". */
+  /**
+   * Separa cada linha em "semana de Black Friday" e "resto do período".
+   * Padrão: liga sozinho quando o período inclui a Black Friday.
+   */
   separarBlackFriday?: boolean;
   limite?: number;
 }
@@ -62,6 +65,7 @@ export function consultarVendas(repo: Repositorio, c: ConsultaVendas = {}): Resu
   const ordenarPor = c.ordenarPor ?? "faturamento_liquido";
   const vendas = filtrarVendas(repo, periodo, filtros);
   const total = somar(vendas);
+  const separarBlackFriday = c.separarBlackFriday ?? periodosSeSobrepoem(periodo, BLACK_FRIDAY);
 
   const grupos = agrupar(vendas, (v) => dimensoes.map((d) => valorDaDimensao(v, d)).join(" | "));
   let linhas: LinhaVendas[] = [...grupos.values()].map((vs) => {
@@ -73,7 +77,7 @@ export function consultarVendas(repo: Repositorio, c: ConsultaVendas = {}): Resu
           ? 0
           : arredondar((somar(vs).faturamento_liquido / total.faturamento_liquido) * 100, 1),
     };
-    if (c.separarBlackFriday) {
+    if (separarBlackFriday) {
       linha.black_friday = somar(vs.filter((v) => dentroDoPeriodo(v.data, BLACK_FRIDAY)));
       linha.fora_da_black_friday = somar(vs.filter((v) => !dentroDoPeriodo(v.data, BLACK_FRIDAY)));
     }
@@ -89,6 +93,13 @@ export function consultarVendas(repo: Repositorio, c: ConsultaVendas = {}): Resu
 
   const avisos = avisosDeContexto(repo, periodo, filtros);
   if (vendas.length === 0) avisos.push("Nenhuma venda encontrada com esses filtros e período.");
+  if (separarBlackFriday && vendas.length > 0) {
+    const naSemana = somar(vendas.filter((v) => dentroDoPeriodo(v.data, BLACK_FRIDAY)));
+    avisos.push(
+      `Cite na resposta: do total de ${total.unidades} unidades, ${naSemana.unidades} foram vendidas na ` +
+        `semana de Black Friday e ${total.unidades - naSemana.unidades} no resto do período.`,
+    );
+  }
 
   return {
     periodo,

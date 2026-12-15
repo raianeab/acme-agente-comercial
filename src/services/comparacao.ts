@@ -113,6 +113,11 @@ export function compararPeriodos(repo: Repositorio, c: ConsultaComparacao): Resu
     avisos.push(
       "Use a visão mesmas_lojas como resposta principal de crescimento; a visão todas_as_lojas mistura o efeito de loja nova.",
     );
+    for (const l of lojasExcluidas) {
+      avisos.push(
+        `Cite na resposta: a ${l.loja} ficou fora da comparação de mesmas lojas (${l.motivo}).`,
+      );
+    }
   }
 
   return {

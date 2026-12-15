@@ -9,7 +9,7 @@ export default defineTool({
     "Soma faturamento (líquido e bruto), desconto, unidades e número de vendas da rede ACME num período, " +
     "com filtros por loja, cidade, categoria e produto e agrupamento por até duas dimensões. " +
     "Use para rankings (qual loja faturou mais), totais e contagem de unidades. " +
-    "Com separar_black_friday=true, cada linha vem dividida entre a semana de Black Friday e o resto do período.",
+    "Quando o período inclui a Black Friday (23 a 29/11), cada linha já vem dividida entre essa semana e o resto do período.",
   inputSchema: z.object({
     periodo: esquemaPeriodo.optional().describe("Omitido = todo o período dos dados."),
     filtros: esquemaFiltros.optional(),
