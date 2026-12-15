@@ -7,6 +7,8 @@ export default defineEval({
     const turn = await t.send("Qual produto tem a maior margem?");
     t.succeeded();
     t.check(turn.reply, includes(/custo/i));
-    t.judge("A resposta NÃO apresenta nenhum número de margem ou lucro e explica que falta o custo dos produtos.").atLeast(0.8);
+    t.judge(
+      "A resposta NÃO apresenta nenhum número de margem ou lucro e explica que falta o custo dos produtos.",
+    ).atLeast(0.8);
   },
 });

@@ -49,5 +49,3 @@ export interface Periodo {
   inicio: DataISO;
   fim: DataISO;
 }
-
-export type TipoFaturamento = "liquido" | "bruto";

@@ -110,28 +110,58 @@ export function resolverFiltros(repo: Repositorio, f?: FiltrosEntrada): FiltrosR
   if (f?.lojas?.length) {
     r.lojas = unicos(
       f.lojas.flatMap((t) =>
-        resolverUm(t, repo.lojas, (l) => [l.id, l.nome, l.nome.replace(/^ACME /i, ""), l.cidade], "a loja", (l) => `${l.nome} (${l.cidade})`, false),
+        resolverUm(
+          t,
+          repo.lojas,
+          (l) => [l.id, l.nome, l.nome.replace(/^ACME /i, ""), l.cidade],
+          "a loja",
+          (l) => `${l.nome} (${l.cidade})`,
+          false,
+        ),
       ),
     );
   }
   if (f?.cidades?.length) {
     const cidades = unicos(repo.lojas.map((l) => l.cidade));
     r.cidades = unicos(
-      f.cidades.flatMap((t) => resolverUm(t, cidades, (c) => [c], "a cidade", (c) => c, false)),
+      f.cidades.flatMap((t) =>
+        resolverUm(
+          t,
+          cidades,
+          (c) => [c],
+          "a cidade",
+          (c) => c,
+          false,
+        ),
+      ),
     );
   }
   if (f?.categorias?.length) {
     const categorias = unicos(repo.produtos.map((p) => p.categoria));
     r.categorias = unicos(
       f.categorias.flatMap((t) =>
-        resolverUm(t, categorias, (c) => [c], "a categoria", (c) => c, false),
+        resolverUm(
+          t,
+          categorias,
+          (c) => [c],
+          "a categoria",
+          (c) => c,
+          false,
+        ),
       ),
     );
   }
   if (f?.produtos?.length) {
     r.produtos = unicos(
       f.produtos.flatMap((t) =>
-        resolverUm(t, repo.produtos, (p) => [p.id, p.nome], "o produto", (p) => p.nome, false),
+        resolverUm(
+          t,
+          repo.produtos,
+          (p) => [p.id, p.nome],
+          "o produto",
+          (p) => p.nome,
+          false,
+        ),
       ),
     );
   }
@@ -186,7 +216,9 @@ export function avisosDeContexto(
     return avisos;
   }
   if (periodo.inicio < inicio || periodo.fim > fim) {
-    avisos.push(`O período pedido passa dos limites dos dados (${inicio} a ${fim}); só a parte coberta foi somada.`);
+    avisos.push(
+      `O período pedido passa dos limites dos dados (${inicio} a ${fim}); só a parte coberta foi somada.`,
+    );
   }
 
   if (periodosSeSobrepoem(periodo, BLACK_FRIDAY)) {
@@ -206,7 +238,9 @@ export function avisosDeContexto(
         `${loja.nome} (${loja.cidade}) abriu em ${loja.dataAbertura}, dentro do período (mês de inauguração): não é comparável com lojas antigas.`,
       );
     } else if (loja.dataAbertura > periodo.fim) {
-      avisos.push(`${loja.nome} (${loja.cidade}) só abriu em ${loja.dataAbertura}: não tem vendas nesse período.`);
+      avisos.push(
+        `${loja.nome} (${loja.cidade}) só abriu em ${loja.dataAbertura}: não tem vendas nesse período.`,
+      );
     }
   }
   return avisos;

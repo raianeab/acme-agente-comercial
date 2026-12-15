@@ -1,0 +1,8 @@
+node_modules
+.eve
+.output
+.next
+apps/web
+package-lock.json
+analise
+data

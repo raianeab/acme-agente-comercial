@@ -37,7 +37,8 @@ export function descreverDados(repo: Repositorio) {
     definicoes: {
       faturamento: DEFINICAO_FATURAMENTO,
       desconto: "desconto_pct é fração do preço (0,20 = 20%), não valor em R$.",
-      preco: "preco_unitario em vendas é sempre o preço de tabela; o preço praticado é preço × (1 − desconto).",
+      preco:
+        "preco_unitario em vendas é sempre o preço de tabela; o preço praticado é preço × (1 − desconto).",
       loja_madura:
         "Loja aberta antes do início do período analisado. Comparações entre períodos usam só lojas maduras (mesmas lojas).",
     },

@@ -16,7 +16,8 @@ describe("totais", () => {
     expect(porMes["2026-07"]).toBeCloseTo(1_731_923.72, 1);
     expect(porMes["2026-10"]).toBeCloseTo(2_052_207.24, 1);
     expect(porMes["2026-11"]).toBeCloseTo(2_304_859.78, 1);
-  });});
+  });
+});
 
 describe("Q1: loja com maior faturamento em outubro", () => {
   const r = consultarVendas(repo, { periodo: { mes: "2026-10" }, agruparPor: ["loja"] });
@@ -90,8 +91,10 @@ describe("Q3: Cadeira Escritório Flex em Curitiba em novembro", () => {
 
 describe("repositório e filtros com dados mínimos", () => {
   const mini = criarRepositorio({
-    lojas: "id_loja,nome,cidade,uf,data_abertura\nL1,ACME Centro,São Paulo,SP,2020-01-01\nL2,ACME Sul,São Paulo,SP,2020-01-01\n",
-    produtos: "id_produto,nome,categoria,preco_tabela\nP1,Cadeira A,Cadeiras,100\nP2,Cadeira B,Cadeiras,200\n",
+    lojas:
+      "id_loja,nome,cidade,uf,data_abertura\nL1,ACME Centro,São Paulo,SP,2020-01-01\nL2,ACME Sul,São Paulo,SP,2020-01-01\n",
+    produtos:
+      "id_produto,nome,categoria,preco_tabela\nP1,Cadeira A,Cadeiras,100\nP2,Cadeira B,Cadeiras,200\n",
     vendas:
       "id_venda,data,id_loja,id_produto,quantidade,preco_unitario,desconto_pct\n" +
       "V1,2026-11-24,L1,P1,1,100,0.5\nV2,2026-11-10,L2,P2,2,200,0\n",
@@ -111,8 +114,6 @@ describe("repositório e filtros com dados mínimos", () => {
     expect(r.linhas[0].black_friday?.faturamento_liquido).toBe(50);
     expect(r.linhas[0].fora_da_black_friday?.faturamento_liquido).toBe(400);
   });
-
-
 
   it("período fora dos dados gera aviso", () => {
     const r = consultarVendas(mini, { periodo: { mes: "2025-01" } });

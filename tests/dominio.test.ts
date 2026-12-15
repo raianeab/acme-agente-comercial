@@ -29,8 +29,6 @@ describe("auditoria dos dados", () => {
   it("lê nome com vírgula entre aspas", () => {
     expect(repo.produtos.find((p) => p.id === "P16")?.nome).toBe("Tapete Sala 2x2,5 Cru");
   });
-
-
 });
 
 describe("regras de domínio", () => {
@@ -88,7 +86,9 @@ describe("validação do repositório", () => {
       criarRepositorio({
         lojas: "id_loja,nome,cidade,uf,data_abertura\nL1,A,B,SP,2020-01-01\n",
         produtos: "id_produto,nome,categoria,preco_tabela\n",
-        vendas: "id_venda,data,id_loja,id_produto,quantidade,preco_unitario,desconto_pct\nV1,2026-01-01,L1,P9,1,1,0\n",
+        vendas:
+          "id_venda,data,id_loja,id_produto,quantidade,preco_unitario,desconto_pct\nV1,2026-01-01,L1,P9,1,1,0\n",
       }),
     ).toThrow(/produto inexistente/);
-  });});
+  });
+});

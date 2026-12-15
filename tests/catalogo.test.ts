@@ -12,7 +12,11 @@ describe("Q5: margem", () => {
   const d = descreverDados(repo);
 
   it("não há coluna de custo em nenhum arquivo", () => {
-    const colunas = [...d.colunas_disponiveis.lojas, ...d.colunas_disponiveis.produtos, ...d.colunas_disponiveis.vendas];
+    const colunas = [
+      ...d.colunas_disponiveis.lojas,
+      ...d.colunas_disponiveis.produtos,
+      ...d.colunas_disponiveis.vendas,
+    ];
     expect(colunas.some((c) => /custo|margem|lucro/i.test(c))).toBe(false);
     expect(d.dados_que_nao_existem[0]).toMatch(/custo/);
   });

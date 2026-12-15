@@ -33,4 +33,6 @@ export const esquemaFiltros = z
       .optional()
       .describe("Nome ou id (P02). Aceita nome parcial e sem acento, se não for ambíguo."),
   })
-  .describe("Filtros. Nomes são resolvidos contra o cadastro; se não casarem, o erro lista as opções.");
+  .describe(
+    "Filtros. Nomes são resolvidos contra o cadastro; se não casarem, o erro lista as opções.",
+  );

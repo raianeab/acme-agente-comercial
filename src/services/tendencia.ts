@@ -59,14 +59,19 @@ export interface ResultadoTendencia {
   avisos: string[];
 }
 
-export function tendenciaProdutos(repo: Repositorio, c: ConsultaTendencia = {}): ResultadoTendencia {
+export function tendenciaProdutos(
+  repo: Repositorio,
+  c: ConsultaTendencia = {},
+): ResultadoTendencia {
   const mesInicial = c.mesInicial ?? mesDe(repo.cobertura.inicio);
   const mesFinal = c.mesFinal ?? mesDe(repo.cobertura.fim);
   for (const m of [mesInicial, mesFinal]) {
     if (!/^\d{4}-\d{2}$/.test(m)) throw new ErroDeConsulta(`Mês "${m}" inválido. Use AAAA-MM.`);
   }
   if (mesInicial >= mesFinal) {
-    throw new ErroDeConsulta("Tendência precisa de pelo menos dois meses (mês inicial antes do final).");
+    throw new ErroDeConsulta(
+      "Tendência precisa de pelo menos dois meses (mês inicial antes do final).",
+    );
   }
   const metrica = c.metrica ?? "unidades";
   const apenasMaduras = c.apenasLojasMaduras ?? true;
@@ -128,8 +133,10 @@ export function tendenciaProdutos(repo: Repositorio, c: ConsultaTendencia = {}):
         "Veja também variacao_pct_antes_da_black_friday. Produto que cai até em novembro tem queda real forte.",
     );
   }
-  if (!apenasMaduras && excluidas.length === 0 && repo.lojas.some((l) => l.dataAbertura > periodo.inicio)) {
-    avisos.push("Inclui loja que abriu durante o período, o que puxa as séries para cima nos meses seguintes.");
+  if (!apenasMaduras && repo.lojas.some((l) => !lojaMaduraEm(l, periodo))) {
+    avisos.push(
+      "Inclui loja que abriu durante o período, o que puxa as séries para cima nos meses seguintes.",
+    );
   }
 
   return {

@@ -3,7 +3,7 @@
  * madura, quando foi a Black Friday) mora aqui, num lugar só, para o agente e os
  * testes usarem a mesma régua.
  */
-import type { DataISO, Loja, Mes, Periodo, TipoFaturamento, Venda } from "./tipos";
+import type { DataISO, Loja, Mes, Periodo, Venda } from "./tipos";
 
 /**
  * Faturamento bruto: quantidade × preço unitário (o preço do arquivo é sempre o de
@@ -21,13 +21,6 @@ export function faturamentoLiquido(
   v: Pick<Venda, "quantidade" | "precoUnitario" | "descontoPct">,
 ): number {
   return v.quantidade * v.precoUnitario * (1 - v.descontoPct);
-}
-
-export function faturamento(
-  v: Pick<Venda, "quantidade" | "precoUnitario" | "descontoPct">,
-  tipo: TipoFaturamento,
-): number {
-  return tipo === "bruto" ? faturamentoBruto(v) : faturamentoLiquido(v);
 }
 
 /** Semana de Black Friday de 2026 (segunda 23/11 a domingo 29/11). */
@@ -103,12 +96,7 @@ export function variacaoPct(base: number, atual: number): number | null {
 
 /** Normaliza texto para busca: sem acento, minúsculo, sem espaços repetidos. */
 export function normalizar(texto: string): string {
-  return texto
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
-    .replace(/\s+/g, " ")
-    .trim();
+  return texto.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
 }
 
 /**

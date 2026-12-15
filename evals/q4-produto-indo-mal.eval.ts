@@ -8,6 +8,8 @@ export default defineEval({
     t.succeeded();
     t.calledTool("tendencia_produtos");
     t.check(turn.reply, includes(/Lumin[aá]ria de Mesa Arco/i));
-    t.judge("A resposta declara explicitamente o critério usado para definir 'indo mal' (por exemplo, queda de unidades mês a mês).");
+    t.judge(
+      "A resposta declara explicitamente o critério usado para definir 'indo mal' (por exemplo, queda de unidades mês a mês).",
+    );
   },
 });

@@ -71,17 +71,17 @@ export function compararPeriodos(repo: Repositorio, c: ConsultaComparacao): Resu
   const vendasBase = filtrarVendas(repo, base, filtros);
   const vendasComp = filtrarVendas(repo, comp, filtros);
 
-  const inicioMaisCedo: Periodo = {
-    inicio: base.inicio < comp.inicio ? base.inicio : comp.inicio,
-    fim: base.inicio < comp.inicio ? base.inicio : comp.inicio,
-  };
-  const lojasMaduras = repo.lojas.filter((l) => lojaMaduraEm(l, inicioMaisCedo));
+  // Mesmas lojas = abertas antes do início do período mais antigo dos dois.
+  const inicioMaisCedo = base.inicio < comp.inicio ? base.inicio : comp.inicio;
+  const lojasMaduras = repo.lojas.filter((l) =>
+    lojaMaduraEm(l, { inicio: inicioMaisCedo, fim: inicioMaisCedo }),
+  );
   const idsMaduras = new Set(lojasMaduras.map((l) => l.id));
   const lojasExcluidas = repo.lojas
     .filter((l) => !idsMaduras.has(l.id))
     .map((l) => ({
       loja: `${l.nome} (${l.cidade})`,
-      motivo: `abriu em ${l.dataAbertura}, depois do início de um dos períodos (${inicioMaisCedo.inicio})`,
+      motivo: `abriu em ${l.dataAbertura}; só conta como loja madura quem abriu antes de ${inicioMaisCedo}`,
     }));
 
   const visao = (filtro: (v: VendaDetalhada) => boolean, lojas: string[]): VisaoComparacao => {
@@ -146,7 +146,9 @@ function montarLinhas(
     metrica === "unidades"
       ? vs.reduce((s, v) => s + v.quantidade, 0)
       : somarReais(
-          vs.map((v) => (metrica === "faturamento_bruto" ? v.faturamentoBruto : v.faturamentoLiquido)),
+          vs.map((v) =>
+            metrica === "faturamento_bruto" ? v.faturamentoBruto : v.faturamentoLiquido,
+          ),
         );
   const gb = agrupar(base, chave);
   const gc = agrupar(comp, chave);

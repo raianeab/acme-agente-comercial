@@ -14,7 +14,8 @@ describe("Q2: categoria que mais cresceu de setembro para outubro", () => {
     comparacao: { mes: "2026-10" },
     agruparPor: "categoria",
   });
-  const linha = (visao: typeof r.todas_as_lojas, g: string) => visao.linhas.find((l) => l.grupo === g)!;
+  const linha = (visao: typeof r.todas_as_lojas, g: string) =>
+    visao.linhas.find((l) => l.grupo === g)!;
 
   it("Cadeiras lidera em todas as visões", () => {
     expect(r.todas_as_lojas.maior_variacao_pct).toBe("Cadeiras");
@@ -32,7 +33,9 @@ describe("Q2: categoria que mais cresceu de setembro para outubro", () => {
   });
 
   it("exclui a ACME Moinhos (aberta em 01/09) da visão mesmas lojas", () => {
-    expect(r.mesmas_lojas.lojas_excluidas.map((l) => l.loja)).toEqual(["ACME Moinhos (Porto Alegre)"]);
+    expect(r.mesmas_lojas.lojas_excluidas.map((l) => l.loja)).toEqual([
+      "ACME Moinhos (Porto Alegre)",
+    ]);
   });
 
   it("Mesas muda de sinal sem a loja nova (+0,5% → −4,2%)", () => {
