@@ -20,13 +20,13 @@ const mono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "eve Next.js Starter",
-  description: "A Next.js starter for eve agents with AI Elements.",
+  title: "ACME Intelligence",
+  description: "Agente de IA que responde perguntas sobre as vendas da rede ACME.",
 };
 
 export default function RootLayout({ children }: { readonly children: ReactNode }) {
   return (
-    <html className={cn(sans.variable, mono.variable)} lang="en">
+    <html className={cn(sans.variable, mono.variable)} lang="pt-BR">
       <body>
         <TooltipProvider>{children}</TooltipProvider>
       </body>

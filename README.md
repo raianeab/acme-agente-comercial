@@ -1,4 +1,4 @@
-# Agente de vendas ACME
+# ACME Intelligence
 
 Agente de IA que responde, em português, perguntas de negócio sobre as vendas da rede fictícia ACME (6 lojas, julho a novembro de 2026). Feito com o [eve](https://eve.dev), o framework de agentes da Vercel, com o modelo Gemini 3.5 Flash Lite (API direta do Google) e um chat web.
 
@@ -38,7 +38,7 @@ Sem interfaces nem injeção de dependência além do necessário: os services r
 | `tendencia_produtos` | Série mensal por produto, ordenada da maior queda, com o critério escrito no resultado. | Q4 |
 | `descrever_dados` | Lojas, produtos, colunas, definições, eventos e **o que não existe** na base. | Q5 |
 
-As ferramentas padrão do eve (bash, arquivos, `web_fetch`, `web_search`) estão desligadas com `defaultTools: false`. O agente só sabe o que está nos CSVs.
+As ferramentas padrão do eve (bash, arquivos, `web_fetch`, `web_search`) estão desligadas com `defaultTools: false`, e a busca na web ainda tem um `disableTool()` próprio em `agent/tools/web_search.ts`: com Gemini 3, o eve ligaria a busca do Google, que não tem cota gratuita e dá "quota exceeded" na primeira pergunta. O agente só sabe o que está nos CSVs.
 
 ## Respostas esperadas e as pegadinhas
 
@@ -63,6 +63,7 @@ Gabarito calculado à parte em `analise/gabarito.py` (pandas). Os testes em `tes
 - **Nomes resolvidos no código.** "curitiba", "cadeira flex" e "Batel" viram as entidades certas, sem acento e com nome parcial. Se o nome for ambíguo ou não existir, a tool devolve erro listando as opções e o modelo tenta de novo.
 - **Pergunta vaga: critério declarado.** As instruções mandam escolher um critério razoável, dizer qual foi e responder, em vez de devolver uma pergunta.
 - **Gemini direto no Google.** O modelo usa a chave do Google AI Studio (`@ai-sdk/google`), que tem plano gratuito. Para usar o Vercel AI Gateway, basta trocar o modelo por `"google/gemini-3.5-flash-lite"` em `agent/agent.ts`.
+- **Respostas estáveis.** O Google recomenda manter a temperatura padrão (1,0) no Gemini 3, porque abaixar pode fazer o modelo entrar em loop. Por isso a consistência vem de outro lugar: os números são determinísticos, as instruções fixam critério e formato, e cada pergunta tem um teto de 5 consultas em código (`agent/lib/limite.ts`). Passado o teto, a ferramenta recusa e manda o modelo responder com o que já tem.
 - **Custo controlado.** `limits.sessionUsage` corta conversas que passam de 400 mil tokens de entrada ou 40 mil de saída, e o chat só fica público em produção com `ACME_CHAT_PUBLICO=1`.
 
 ## Rodar localmente

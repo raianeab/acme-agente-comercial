@@ -34,8 +34,16 @@ import { cn } from "@/lib/utils";
 import { AgentMessage } from "./agent-message";
 import { WEB_CHAT_AGENT } from "@/app/eve-agent";
 
-const DEFAULT_AGENT_NAME = "eve-agent";
-const AGENT_NAME = WEB_CHAT_AGENT ?? DEFAULT_AGENT_NAME;
+/** Nome que a pessoa vê no chat. */
+const AGENT_NAME = "ACME Intelligence";
+
+/** Rótulos das ferramentas enquanto o agente trabalha. */
+const TOOL_LABELS: Record<string, string> = {
+  consultar_vendas: "Consultando vendas",
+  comparar_periodos: "Comparando períodos",
+  tendencia_produtos: "Analisando tendência dos produtos",
+  descrever_dados: "Conferindo o que existe na base",
+};
 
 export function AgentChat({
   sessionId,
@@ -157,7 +165,7 @@ export function AgentChat({
       <PromptInputTextarea
         disabled={isResuming}
         onChange={(event) => setHasInputText(event.currentTarget.value.trim().length > 0)}
-        placeholder="Send a message…"
+        placeholder="Pergunte sobre as vendas da ACME…"
       />
       <ComposerAction
         hasInputText={hasInputText}
@@ -204,7 +212,7 @@ export function AgentChat({
                         setEndedSessionId(activeSessionId ?? "");
                       }
                       setCancellationError(
-                        cause instanceof Error ? cause.message : "Unable to submit the answer.",
+                        cause instanceof Error ? cause.message : "Não foi possível enviar a resposta.",
                       );
                     });
                   }}
@@ -229,6 +237,9 @@ export function AgentChat({
         {showConversationLayout ? null : (
           <div className="flex flex-col items-center gap-3 text-center">
             <h1 className="font-medium text-5xl tracking-tighter">{AGENT_NAME}</h1>
+            <p className="text-muted-foreground text-sm">
+              Perguntas sobre as vendas das 6 lojas ACME, de julho a novembro de 2026.
+            </p>
           </div>
         )}
         <div className="w-full">{composer}</div>
@@ -293,7 +304,7 @@ function ChatHeader({ canStartNewChat }: { readonly canStartNewChat: boolean }) 
         <span className="truncate text-muted-foreground text-sm">{AGENT_NAME}</span>
         {canStartNewChat ? (
           <Button
-            aria-label="Start a new chat"
+            aria-label="Começar nova conversa"
             className="pointer-events-auto fixed top-3 right-6 pr-4"
             onClick={() => window.location.assign("/s")}
             size="sm"
@@ -301,7 +312,7 @@ function ChatHeader({ canStartNewChat }: { readonly canStartNewChat: boolean }) 
             variant="ghost"
           >
             <PlusIcon className="size-4" />
-            <span className="hidden font-normal text-sm sm:inline">New chat</span>
+            <span className="hidden font-normal text-sm sm:inline">Nova conversa</span>
           </Button>
         ) : null}
       </div>
@@ -329,16 +340,16 @@ function PendingActivity({ activity }: { readonly activity: Activity }) {
 function activityLabel(activity: Activity): string {
   switch (activity.kind) {
     case "calling":
-      return activity.names.join(", ");
+      return activity.names.map((name) => TOOL_LABELS[name] ?? name).join(", ");
     case "waiting-on-tasks":
-      return `Waiting on ${activity.tasks.map((task) => task.name).join(", ")}`;
+      return `Aguardando ${activity.tasks.map((task) => task.name).join(", ")}`;
     case "compacting":
-      return "Compacting the conversation";
+      return "Resumindo a conversa";
     default:
-      return "Thinking";
+      return "Pensando";
   }
 }
 
 function toErrorMessage(error: unknown): string {
-  return error instanceof Error ? error.message : "Unable to cancel the response.";
+  return error instanceof Error ? error.message : "Não foi possível cancelar a resposta.";
 }

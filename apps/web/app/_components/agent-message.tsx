@@ -344,7 +344,7 @@ function ReasoningLine({ part }: { readonly part: Extract<Step, { type: "reasoni
       <TraceIcon>
         <BrainIcon />
       </TraceIcon>
-      <TraceTitle>{running ? "Thinking" : "Thought"}</TraceTitle>
+      <TraceTitle>{running ? "Pensando" : "Raciocínio"}</TraceTitle>
     </TraceLine>
   );
   if (part.text.length === 0) return line;
