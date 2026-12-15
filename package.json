@@ -19,7 +19,8 @@
     "dev:all": "vercel dev --local",
     "test": "vitest run",
     "format": "prettier --write src agent tests evals",
-    "format:check": "prettier --check src agent tests evals"
+    "format:check": "prettier --check src agent tests evals",
+    "eval:repetido": "eve eval --repeat 3"
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.139",

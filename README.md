@@ -88,7 +88,7 @@ GOOGLE_GENERATIVE_AI_API_KEY=sua-chave
 npm run dev
 ```
 
-`npm run dev` abre o terminal do eve. Para o chat web, rode `npm run dev:all` (precisa da CLI da Vercel). As avaliações com o modelo real rodam com `npm run eval`.
+`npm run dev` abre o terminal do eve. Para o chat web, rode `npm run dev:all` (precisa da CLI da Vercel). As avaliações com o modelo real rodam com `npm run eval`: cada uma das 5 perguntas é feita de 3 jeitos diferentes, e todas precisam chegar ao mesmo número. `npm run eval:repetido` roda tudo 3 vezes para medir se a resposta se repete (são 45 conversas, então gasta mais cota).
 
 ## Deploy na Vercel
 
