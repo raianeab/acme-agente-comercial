@@ -2,6 +2,7 @@ import { defineTool } from "eve/tools";
 import { repositorio } from "../../src/data/repositorio";
 import { consultarVendas } from "../../src/services/vendas";
 import { esquemaFiltros, esquemaPeriodo, z } from "../lib/esquemas";
+import { registrarChamada } from "../lib/limite";
 
 export default defineTool({
   description:
@@ -24,7 +25,8 @@ export default defineTool({
     separar_black_friday: z.boolean().optional(),
     limite: z.number().int().min(1).max(200).optional(),
   }),
-  async execute(input) {
+  async execute(input, ctx) {
+    registrarChamada(ctx);
     return consultarVendas(repositorio(), {
       periodo: input.periodo,
       filtros: input.filtros,

@@ -2,6 +2,7 @@ import { defineTool } from "eve/tools";
 import { repositorio } from "../../src/data/repositorio";
 import { compararPeriodos } from "../../src/services/comparacao";
 import { esquemaFiltros, esquemaPeriodo, z } from "../lib/esquemas";
+import { registrarChamada } from "../lib/limite";
 
 export default defineTool({
   description:
@@ -18,7 +19,8 @@ export default defineTool({
       .describe("Padrão: faturamento_liquido."),
     filtros: esquemaFiltros.optional(),
   }),
-  async execute(input) {
+  async execute(input, ctx) {
+    registrarChamada(ctx);
     return compararPeriodos(repositorio(), {
       base: input.base,
       comparacao: input.comparacao,
